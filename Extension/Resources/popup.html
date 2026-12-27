@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brave Search Override</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <label>
+    <span>Redirect to Brave Search</span>
+    <input type="checkbox" id="enabled">
+  </label>
+  <label>
+    <span>
+      Redirect every search
+      <small>Also catches searches made on Google, Bing and other engine sites, not just the address bar.</small>
+    </span>
+    <input type="checkbox" id="allSearches">
+  </label>
+  <script src="redirect.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

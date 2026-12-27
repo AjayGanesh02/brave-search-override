@@ -1,0 +1,57 @@
+# Generates BraveSearchOverride.xcodeproj: run `xcodegen`.
+name: BraveSearchOverride
+options:
+  bundleIdPrefix: com.bravesearchoverride
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  BraveSearchOverride:
+    type: application
+    platform: iOS
+    sources: [App]
+    scheme: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bravesearchoverride.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Generated/App-Info.plist
+      properties:
+        CFBundleDisplayName: Brave Search Override
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    dependencies:
+      - target: BraveSearchOverrideExtension
+  BraveSearchOverrideExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extension/SafariWebExtensionHandler.swift
+      - path: Extension/Resources
+        buildPhase: resources
+    settings:
+      base:
+        # Must stay prefixed by the app's identifier.
+        PRODUCT_BUNDLE_IDENTIFIER: com.bravesearchoverride.app.extension
+    info:
+      path: Generated/Extension-Info.plist
+      properties:
+        CFBundleDisplayName: Brave Search Override
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
