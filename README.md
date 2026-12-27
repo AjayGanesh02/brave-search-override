@@ -8,11 +8,11 @@ It works with Safari's search engine set to Google, DuckDuckGo, Bing, Yahoo or E
 
 ## How it works
 
-Declarative rules rewrite the search to Brave before Safari contacts its default engine. If Safari doesn't apply a rule, a content script on the engine's results page hides it straight away and opens the same search on Brave.
+When Safari starts loading a search on its default engine, the extension's background script sends the tab to the same search on Brave instead. Safari unloads that script when it's idle, so if it wakes too late, a content script hides the engine's page and does the redirect.
 
 By default it only redirects URLs carrying the tag Safari adds to address bar searches (for example `client=safari` on Google). Searching on google.com itself, or using a Brave bang like `!g`, still works. The extension's popup in Safari can redirect every search instead, or turn redirecting off.
 
-Your default engine still supplies the suggestions while you type, and it receives the search whenever the fallback is used. DuckDuckGo is a more private default than Google.
+Your default engine still supplies the suggestions while you type, and it may receive the search before the redirect. DuckDuckGo is a more private default than Google.
 
 ## Get the app
 
@@ -31,10 +31,10 @@ With a free Apple ID, apps stop working after 7 days unless refreshed. Sideloadl
 3. Under Permissions, set your search engine's site to **Allow**.
 4. Search from Safari's address bar.
 
-If a search isn't redirected, turn on **Redirect every search** in the extension's popup. If that fixes it, Safari's tag for that engine has changed: update `fromSafari` in [`redirect.js`](Extension/Resources/redirect.js) and the matching rules in [`rules-address-bar.json`](Extension/Resources/rules-address-bar.json).
-
-If searches fail to load, turn off **Instant redirect** in the popup. Some Safari versions have bugs in declarative redirects, and this leaves only the slower fallback.
+If a search isn't redirected, turn on **Redirect every search** in the extension's popup. If that fixes it, Safari's tag for that engine has changed: update `fromSafari` in [`redirect.js`](Extension/Resources/redirect.js).
 
 ## Development
 
-The fallback's rules are in `Extension/Resources/redirect.js` and the instant ones in `rules-*.json` beside it. Safari's `regexFilter` doesn't support `|`, `{n}`, `\d` or lookarounds. Test them on any OS with `node --test tests/*.test.mjs`.
+Redirect rules are in `Extension/Resources/redirect.js`. Test them on any OS with `node --test tests/*.test.mjs`.
+
+Don't switch to `declarativeNetRequest` redirects without testing on a device. They're faster, but on iOS they sometimes fail with "A problem repeatedly occurred" when redirecting to another site.

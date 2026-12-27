@@ -32,7 +32,7 @@ struct SetupView: View {
                 }
 
                 Section("Good to know") {
-                    Text("Suggestions while typing still come from Safari's own search engine, and it can receive your search if Safari doesn't apply the instant redirect. DuckDuckGo is a more private choice than Google in Safari's Search Engine setting.")
+                    Text("Safari's own search engine still supplies suggestions while you type, and it may receive your search before the redirect. DuckDuckGo is a more private choice than Google in Safari's Search Engine setting.")
                     Text("This app is not affiliated with Brave Software.")
                 }
             }
