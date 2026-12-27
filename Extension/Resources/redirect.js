@@ -36,7 +36,10 @@ const ENGINES = [
   },
 ];
 
-const DEFAULT_SETTINGS = { enabled: true, allSearches: false };
+// `instant` uses the declarative rules in rules-*.json, which redirect before the
+// engine is contacted. content.js is the fallback when Safari doesn't apply them.
+// Keep those rules in step with ENGINES.
+const DEFAULT_SETTINGS = { enabled: true, allSearches: false, instant: true };
 
 // Returns the Brave Search URL for a search results URL, or null to leave it alone.
 function braveUrlFor(href, settings) {

@@ -1,0 +1,87 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://search.brave.com/search?q=\\2"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://www\\.google\\.com/search\\?(.*&)?q=([^&#]+).*",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://search.brave.com/search?q=\\2"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://duckduckgo\\.com/\\?(.*&)?q=([^&#]+).*",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://search.brave.com/search?q=\\2"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://www\\.bing\\.com/search\\?(.*&)?q=([^&#]+).*",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://search.brave.com/search?q=\\3"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://([a-z-]+\\.)?search\\.yahoo\\.com/search\\?(.*&)?p=([^&#]+).*",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://search.brave.com/search?q=\\2"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://www\\.ecosia\\.org/search\\?(.*&)?q=([^&#]+).*",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  }
+]

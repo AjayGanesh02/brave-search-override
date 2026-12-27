@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Brave Search Override",
   "description": "Sends Safari address bar searches to Brave Search.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "icons": {
     "48": "icon-48.png",
     "96": "icon-96.png",
@@ -17,7 +17,10 @@
       "96": "icon-96.png"
     }
   },
-  "permissions": ["storage"],
+  "permissions": [
+    "storage",
+    "declarativeNetRequestWithHostAccess"
+  ],
   "content_scripts": [
     {
       "matches": [
@@ -27,8 +30,32 @@
         "https://*.search.yahoo.com/search*",
         "https://www.ecosia.org/search*"
       ],
-      "js": ["redirect.js", "content.js"],
+      "js": [
+        "redirect.js",
+        "content.js"
+      ],
       "run_at": "document_start"
     }
-  ]
+  ],
+  "host_permissions": [
+    "https://www.google.com/*",
+    "https://duckduckgo.com/*",
+    "https://www.bing.com/*",
+    "https://*.search.yahoo.com/*",
+    "https://www.ecosia.org/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "address-bar",
+        "enabled": true,
+        "path": "rules-address-bar.json"
+      },
+      {
+        "id": "all-searches",
+        "enabled": false,
+        "path": "rules-all-searches.json"
+      }
+    ]
+  }
 }

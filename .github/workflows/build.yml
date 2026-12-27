@@ -26,7 +26,7 @@ jobs:
       - name: Check the extension is inside the app
         run: |
           appex=build/Build/Products/Release-iphoneos/BraveSearchOverride.app/PlugIns/BraveSearchOverrideExtension.appex
-          for file in manifest.json redirect.js content.js popup.html popup.js popup.css icon-48.png; do
+          for file in manifest.json rules-address-bar.json rules-all-searches.json redirect.js content.js popup.html popup.js popup.css icon-48.png; do
             test -f "$appex/$file" || { echo "missing $file"; exit 1; }
           done
       - name: Package IPA
