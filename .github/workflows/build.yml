@@ -1,0 +1,41 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test redirect rules
+        run: node --test tests/*.test.mjs
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen
+      - name: Build unsigned app
+        run: |
+          xcodebuild -project BraveSearchOverride.xcodeproj -scheme BraveSearchOverride \
+            -configuration Release -destination "generic/platform=iOS" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Check the extension is inside the app
+        run: |
+          appex=build/Build/Products/Release-iphoneos/BraveSearchOverride.app/PlugIns/BraveSearchOverrideExtension.appex
+          for file in manifest.json redirect.js content.js popup.html popup.js popup.css icon-48.png; do
+            test -f "$appex/$file" || { echo "missing $file"; exit 1; }
+          done
+      - name: Package IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/BraveSearchOverride.app Payload/
+          zip -qry BraveSearchOverride.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BraveSearchOverride
+          path: BraveSearchOverride.ipa
+          if-no-files-found: error
